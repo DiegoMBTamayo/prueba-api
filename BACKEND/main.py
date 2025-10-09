@@ -52,7 +52,7 @@ def get_usuarios():
     
     return jsonify(usuarios)
 
-# 1.5. GET por ID (Obtener un solo usuario)
+# 1.5.GET por ID (Obtener un solo usuario)
 @app.route('/usuarios/<int:id>', methods=['GET'])
 def get_usuario_by_id(id):
     """Obtiene un único usuario por su ID."""
