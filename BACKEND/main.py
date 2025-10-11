@@ -1,22 +1,22 @@
 from flask import Flask, jsonify, request
 import mysql.connector
 from datetime import date
+from config import Config # Importa la configuración desde config.py
+from flask_cors import CORS
 from decimal import Decimal
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="static", template_folder="templates")
+CORS(app)
 
-#CONFIGURACIÓN DE LA BASE DE DATOS
-DB_CONFIG = {
-    'host': 'localhost',
-    'user': 'root',
-    'password': 'mysql', 
-    'database': 'analitica_api'
-}
+@app.route('/')
+def home():
+    return jsonify({"mensaje": "Bienvenido a la API Flask"})
+
 
 def get_db_connection():
     """Intenta establecer y devolver una conexión a la DB."""
     try:
-        conn = mysql.connector.connect(**DB_CONFIG)
+        conn = mysql.connector.connect(**Config.DB_CONFIG)
         return conn
     except mysql.connector.Error as err:
         print(f"Error al conectar a MySQL: {err}")
@@ -159,9 +159,10 @@ def update_usuario(id):
 # 4. DELETE (Eliminar un usuario por ID)
 @app.route('/usuarios/<int:id>', methods=['DELETE'])
 def delete_usuario(id):
-    """Elimina un usuario por ID."""
+    """Elimina un usuario por ID y reajusta el AUTO_INCREMENT."""
     conn = get_db_connection()
-    if conn is None: return jsonify({"error": "Error de conexión a la base de datos"}), 500
+    if conn is None:
+        return jsonify({"error": "Error de conexión a la base de datos"}), 500
 
     cursor = conn.cursor()
     try:
@@ -171,9 +172,15 @@ def delete_usuario(id):
 
         if cursor.rowcount == 0:
             return jsonify({"message": "Usuario no encontrado"}), 404
-        
-        return jsonify({"message": "Usuario eliminado exitosamente"}), 200
-        
+
+        # 🟩 Reajustar AUTO_INCREMENT automáticamente
+        cursor.execute("SELECT IFNULL(MAX(id), 0) + 1 FROM usuarios")
+        next_id = cursor.fetchone()[0]
+        cursor.execute(f"ALTER TABLE usuarios AUTO_INCREMENT = {next_id}")
+        conn.commit()
+
+        return jsonify({"message": "Usuario eliminado y AUTO_INCREMENT reajustado"}), 200
+
     except mysql.connector.Error as err:
         conn.rollback()
         return jsonify({"error": f"Error al eliminar: {err}"}), 500

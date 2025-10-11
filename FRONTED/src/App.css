@@ -1,0 +1,288 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f8f6;
+  color: #1c352d;
+}
+
+/* Encabezado */
+.header {
+  background-color: #1c352d; /* verde oscuro */
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.btn-new {
+  background-color: #f5c518; /* amarillo */
+  color: #1c352d;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-new:hover {
+  background-color: #e0b212;
+}
+
+/* Contenedor principal */
+.container {
+  padding: 20px;
+  max-width: 950px;
+  margin: 30px auto;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(28, 53, 45, 0.1);
+}
+
+/* Tabla */
+.table-container {
+  overflow-x: auto;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.user-table th {
+  background-color: #1c352d;
+  color: white;
+  text-align: left;
+  padding: 10px;
+}
+
+.user-table td {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.user-table tr:hover {
+  background-color: #eef7f0;
+}
+
+/* Botones */
+.btn-edit {
+  background-color: #f5c518;
+  color: #1c352d;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: 8px;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.btn-edit:hover {
+  background-color: #e0b212;
+}
+
+.btn-delete {
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.btn-delete:hover {
+  background-color: #b71c1c;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(28, 53, 45, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  width: 380px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h3 {
+  color: #1c352d;
+  margin-bottom: 15px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.btn-confirm {
+  background-color: #f5c518;
+  color: #1c352d;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Formularios */
+.form-container {
+  margin-top: 20px;
+  background-color: #eef7f0;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.form-container input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.form-container button {
+  background-color: #1c352d;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form-container button:hover {
+  background-color: #2b5548;
+}
+
+/* Contador */
+.user-count {
+  color: #1c352d;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+/* Fondo semi-transparente detrás del modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 30, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Caja del modal */
+.modal-box {
+  background-color: #fefefe;
+  border-radius: 10px;
+  padding: 25px 35px;
+  width: 350px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+/* Formulario dentro del modal */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.form-group {
+  text-align: left;
+}
+
+.form-group label {
+  color: #184d47;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 8px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: border 0.3s;
+}
+
+.form-group input:focus {
+  border-color: #1a6545;
+  outline: none;
+}
+
+/* Botones del modal */
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.btn-confirm {
+  background-color: #f0c541;
+  color: #183d3d;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-confirm:hover {
+  background-color: #e6b800;
+}
+
+.btn-cancel {
+  background-color: #d9534f;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-cancel:hover {
+  background-color: #b0413e;
+}
